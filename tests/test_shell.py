@@ -11,17 +11,19 @@ from cmd2 import CommandResult
 
 from pycdsl.shell import CDSLShell
 
+pytestmark = pytest.mark.live
+
 ###############################################################################
 
 
-class TestShell(cmd2_ext_test.ExternalTestMixin, CDSLShell):
+class ShellFixture(cmd2_ext_test.ExternalTestMixin, CDSLShell):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
 
 @pytest.fixture(scope="package")
 def sample_shell(default_path, installation_list):
-    shell = TestShell(data_dir=default_path, dict_ids=installation_list)
+    shell = ShellFixture(data_dir=default_path, dict_ids=installation_list)
     shell.fixture_setup()
     yield shell
     shell.fixture_teardown()

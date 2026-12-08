@@ -23,6 +23,7 @@ from .lexicon import CDSLDict
 from .constants import (
     DEFAULT_SEARCH_MODE,
     SERVER_URL,
+    HTTP_HEADERS, HTTP_TIMEOUT,
     DEFAULT_CORPUS_DIR,
     DEFAULT_DICTIONARIES,
     ENGLISH_DICTIONARIES,
@@ -268,14 +269,18 @@ class CDSLCorpus:
         Homepage of CDSL Project (`SERVER_URL`) is fetched and parsed to obtain
         this list.
         """
-        html = requests.get(SERVER_URL).content.decode()
+        with requests.get(
+            SERVER_URL, headers=HTTP_HEADERS, timeout=HTTP_TIMEOUT
+        ) as response:
+            response.raise_for_status()
+            html = response.content.decode()
         soup = bs4.BeautifulSoup(html, "html.parser")
         dl_tags = soup.find_all("a", attrs={"title": "Downloads"})
         dictionaries = {}
         for dl_tag in dl_tags:
             row = dl_tag.find_parent("tr")
             cells = row.find_all("td")
-            assert(len(cells) == 4)
+            assert len(cells) == 4
             dict_id = cells[0].get_text(" ").strip().split()[0]
             dict_date = cells[1].get_text(" ").strip().split()[0]
             dict_name = cells[2].find("a").get_text(" ").strip()

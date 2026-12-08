@@ -1,6 +1,18 @@
 History
 =======
 
+Unreleased
+----------
+
+* Require Python 3.12 or later and update development/test configuration.
+* Fix Cologne downloads using a PyCDSL User-Agent and Brotli-capable headers;
+  add Brotli decoding, request timeouts and HTTP status checks (Issue `#30`_).
+* Require requests_downloader 0.4.1 or later and compatible cmd2 2.x releases
+  to avoid import failures with newer cmd2 APIs.
+* Add offline HTTP and CLI regression tests; make live dictionary tests opt-in.
+
+.. _`#30`: https://github.com/hrishikeshrt/PyCDSL/issues/30
+
 0.9.0 (2022-04-27)
 ------------------
 

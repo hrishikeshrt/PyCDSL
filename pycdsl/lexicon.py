@@ -27,6 +27,7 @@ from .models import (
 )
 from .constants import (
     INTERNAL_SCHEME,
+    HTTP_HEADERS, HTTP_TIMEOUT,
     ENGLISH_DICTIONARIES,
     DEFAULT_SEARCH_MODE,
     SEARCH_MODE_KEY,
@@ -100,7 +101,11 @@ class CDSLDict:
         """
         up_to_date = False
 
-        html = requests.get(self.url).content.decode()
+        with requests.get(
+            self.url, headers=HTTP_HEADERS, timeout=HTTP_TIMEOUT
+        ) as response:
+            response.raise_for_status()
+            html = response.content.decode()
         soup = bs4.BeautifulSoup(html, "html.parser")
         footer = soup.find("div", attrs={"id": "footer"})
         last_modified = footer.find("p").get_text().split(":", 1)[-1].strip()
@@ -136,7 +141,11 @@ class CDSLDict:
             web_url = requests.compat.urljoin(self.url, web_url)
 
             # download
-            success = download(web_url, download_path=download_path)
+            # The downloader may add Range headers while resuming a file.
+            success = download(
+                web_url, download_path=download_path,
+                headers=HTTP_HEADERS.copy(), timeout=HTTP_TIMEOUT
+            )
 
             if not success:
                 # download failed - restore backup

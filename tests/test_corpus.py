@@ -7,6 +7,8 @@ import pytest
 from pycdsl.lexicon import CDSLDict
 from pycdsl.models import Entry
 
+pytestmark = pytest.mark.live
+
 ###############################################################################
 
 
