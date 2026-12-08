@@ -51,11 +51,15 @@ Features
 Install
 =======
 
-To install PyCDSL, run this command in your terminal:
+PyCDSL requires Python 3.12 or later. Install it in a virtual environment:
 
 .. code-block:: console
 
-    $ pip install PyCDSL
+    $ python3.12 -m venv .venv
+    $ .venv/bin/python -m pip install PyCDSL
+
+The dependencies include the compatible cmd2 2.x series and Brotli support
+for compressed dictionary downloads. No separate cmd2 downgrade is needed.
 
 Usage
 =====

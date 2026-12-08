@@ -4,6 +4,8 @@
 Installation
 ============
 
+PyCDSL requires Python 3.12 or later. Use a virtual environment to keep its
+dependencies separate from other Python installations.
 
 Stable release
 --------------
@@ -12,7 +14,10 @@ To install PyCDSL, run this command in your terminal:
 
 .. code-block:: console
 
-    $ pip install PyCDSL
+    $ python3.12 -m venv .venv
+    $ .venv/bin/python -m pip install PyCDSL
+
+Compatible cmd2 2.x and Brotli decoding support are installed automatically.
 
 This is the preferred method to install PyCDSL, as it will always install the most recent stable release.
 
@@ -32,7 +37,7 @@ You can either clone the public repository:
 
 .. code-block:: console
 
-    $ git clone git://github.com/hrishikeshrt/PyCDSL
+    $ git clone https://github.com/hrishikeshrt/PyCDSL.git
 
 Or download the `tarball`_:
 
@@ -44,7 +49,8 @@ Once you have a copy of the source, you can install it with:
 
 .. code-block:: console
 
-    $ python setup.py install
+    $ python3.12 -m venv .venv
+    $ .venv/bin/python -m pip install .
 
 
 .. _Github repo: https://github.com/hrishikeshrt/PyCDSL

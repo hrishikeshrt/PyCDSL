@@ -9,9 +9,22 @@ PyCDSL Constants
 from pathlib import Path
 from indic_transliteration import sanscript
 
+from . import __version__
+
 ###############################################################################
 
 SERVER_URL = "https://www.sanskrit-lexicon.uni-koeln.de"
+
+# Cologne serves these public downloads with Brotli-capable request headers.
+# Keep this in sync with the Brotli dependency so advertised encodings decode.
+HTTP_HEADERS = {
+    "User-Agent": (
+        f"PyCDSL/{__version__} "
+        "(https://github.com/hrishikeshrt/PyCDSL)"
+    ),
+    "Accept-Encoding": "gzip, deflate, br",
+}
+HTTP_TIMEOUT = 30
 
 ###############################################################################
 

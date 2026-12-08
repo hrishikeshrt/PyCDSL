@@ -13,6 +13,8 @@ from indic_transliteration.sanscript import transliterate
 from pycdsl.constants import DEFAULT_SCHEME, INTERNAL_SCHEME
 from pycdsl.models import Entry, Lexicon
 
+pytestmark = pytest.mark.live
+
 ###############################################################################
 
 

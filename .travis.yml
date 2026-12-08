@@ -2,12 +2,10 @@
 
 language: python
 python:
-  - 3.8
-  - 3.7
-  - 3.6
+  - "3.12"
 
 # Command to install dependencies, e.g. pip install -r requirements.txt --use-mirrors
-install: pip install -U tox-travis
+install: python -m pip install 'tox>=4.21,<5'
 
 # Command to run tests, e.g. python setup.py test
 script: tox

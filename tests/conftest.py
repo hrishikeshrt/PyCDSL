@@ -6,7 +6,7 @@
 
 import pytest
 
-from pycdsl.constants import SERVER_URL
+from pycdsl.constants import HTTP_HEADERS, HTTP_TIMEOUT, SERVER_URL
 from pycdsl.lexicon import CDSLDict
 from pycdsl.corpus import CDSLCorpus
 
@@ -17,7 +17,11 @@ from pycdsl.corpus import CDSLCorpus
 def cdsl_homepage():
     """Fixture for CDSL Homepage"""
     import requests
-    return requests.get(SERVER_URL)
+    with requests.get(
+        SERVER_URL, headers=HTTP_HEADERS, timeout=HTTP_TIMEOUT
+    ) as response:
+        response.raise_for_status()
+        return response
 
 
 @pytest.fixture(scope="session")

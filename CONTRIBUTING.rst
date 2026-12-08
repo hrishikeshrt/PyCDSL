@@ -64,11 +64,11 @@ Ready to contribute? Here's how to set up `pycdsl` for local development.
 
     $ git clone git@github.com:your_name_here/pycdsl.git
 
-3. Install your local copy into a virtualenv. Assuming you have virtualenvwrapper installed, this is how you set up your fork for local development::
+3. Use Python 3.12 or later and install into a dedicated virtual environment::
 
-    $ mkvirtualenv pycdsl
     $ cd pycdsl/
-    $ python setup.py develop
+    $ python3.12 -m venv .venv
+    $ .venv/bin/python -m pip install -e . -r requirements_dev.txt
 
 4. Create a branch for local development::
 
@@ -77,13 +77,17 @@ Ready to contribute? Here's how to set up `pycdsl` for local development.
    Now you can make your changes locally.
 
 5. When you're done making changes, check that your changes pass flake8 and the
-   tests, including testing other Python versions with tox::
+   tests, using tox for isolated Python 3.12 and flake8 environments::
 
-    $ flake8 pycdsl tests
-    $ python setup.py test or pytest
-    $ tox
+    $ .venv/bin/python -m flake8 pycdsl tests
+    $ .venv/bin/python -m pytest
+    $ .venv/bin/python -m tox
 
-   To get flake8 and tox, just pip install them into your virtualenv.
+   The default tests use local fixtures, including a loopback HTTP server;
+   they do not contact Cologne. Existing integration tests download dictionary
+   data into pytest temporary directories. Run them explicitly with::
+
+    $ .venv/bin/python -m tox -e py312 -- -m live
 
 6. Commit your changes and push your branch to GitHub::
 
@@ -102,16 +106,15 @@ Before you submit a pull request, check that it meets these guidelines:
 2. If the pull request adds functionality, the docs should be updated. Put
    your new functionality into a function with a docstring, and add the
    feature to the list in README.rst.
-3. The pull request should work for Python 3.6, 3.7, and 3.8 and for PyPy. Check
-   https://travis-ci.com/hrishikeshrt/PyCDSL/pull_requests
-   and make sure that the tests pass for all supported Python versions.
+3. Run the Python 3.12 tests and flake8 checks. State the tested Python and
+   dependency versions, and report live integration results separately.
 
 Tips
 ----
 
 To run a subset of tests::
 
-$ pytest tests.test_pycdsl
+$ .venv/bin/python -m pytest tests/test_http.py
 
 
 Deploying
